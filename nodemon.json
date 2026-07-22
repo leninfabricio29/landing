@@ -1,0 +1,6 @@
+{
+  "watch": ["src"],
+  "ext": "ts,json,ejs",
+  "ignore": ["src/views/**/*.ejs", "public/**/*"],
+  "exec": "ts-node src/server.ts"
+}
