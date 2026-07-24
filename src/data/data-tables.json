@@ -1,0 +1,127 @@
+{
+  "titulo": "Menos Trámites, Mayor Cuantía: El Negocio Registral con mayor actividad 2024-2025",
+  "subtitulo": "Análisis de la base de datos del Registro Mercantil revela cómo la contracción crediticia y el sobreendeudamiento movilizaron $435.562,74 entre 2024 y 2025.",
+  "total_periodo": {
+    "recaudacion_total": 435562.74,
+    "total_actos": 6230,
+    "anios": {
+      "2024": {
+        "actos": 3176,
+        "recaudacion": 193431.80,
+        "ingresos_inscripciones": 181298.80,
+        "porcentaje_inscripciones": 93.72,
+        "ingresos_certificaciones": 12133.00,
+        "certificados_estimados": 12133,
+        "cancelaciones": 864
+      },
+      "2025": {
+        "actos": 3054,
+        "recaudacion": 242130.94,
+        "ingresos_inscripciones": 230449.94,
+        "porcentaje_inscripciones": 95.17,
+        "ingresos_certificaciones": 11681.00,
+        "certificados_estimados": 11681,
+        "cancelaciones": 907
+      }
+    },
+    "diferencia_ingresos": 48699.14,
+    "incremento_porcentual": 25.17
+  },
+  "meses_destacados": [
+    {
+      "mes": "Julio 2025",
+      "recaudacion": 32366.60,
+      "tipo": "maximo_historico"
+    },
+    {
+      "mes": "Septiembre 2025",
+      "certificados": 1705,
+      "recaudacion_certificados": 1705.00
+    },
+    {
+      "mes": "Noviembre 2025",
+      "certificados": 363,
+      "recaudacion_total": 11304.46
+    }
+  ],
+  "promedios_mayo_julio": {
+    "2024": 15715.51,
+    "2025": 26146.26
+  },
+  "paginas_anuales": 6484,
+  "ciclos_estacionales": [
+    {
+      "periodo": "Diciembre - Enero",
+      "nivel": "Máximo",
+      "causa": "Acumulación de ahorros y cobro del décimo tercero; incremento en la compraventa de vehículos."
+    },
+    {
+      "periodo": "Febrero - Abril",
+      "nivel": "Baja",
+      "causa": "Contracción después de las festividades y reajuste económico de inicio de año."
+    },
+    {
+      "periodo": "Mayo - Noviembre",
+      "nivel": "Flujo Constante",
+      "causa": "Tráficos comerciales habituales y trámites corporativos."
+    }
+  ],
+  "cooperativas_destacadas": [
+    "CACPE Loja",
+    "COOPAC",
+    "Cooperativa Pablo Muñoz Vega",
+    "Cooperativa Cristo Rey",
+    "Cooperativa 29 de octubre"
+  ],
+  "videos": {
+    "entrevista_inscriptor": "https://youtu.be/REClIyBorTg",
+    "testimonio_personal": "https://youtu.be/f9RTYhfByI0",
+    "testimonio_corporativo": "https://youtu.be/f9RTYhfByI0" 
+  },
+  "ubicacion": {
+    "direccion": "Calle Juan José Peña entre Lourdes y Mercadillo, Loja",
+    "latitud": -3.99313,
+    "longitud": -79.20422
+  },
+  "integrantes": [
+    {
+      "nombre": "Heliana Selene Cumbicus Ortiz",
+      "email": "heliana.cumbicus@investigacion.edu.ec",
+      "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80",
+      "rol": "Coordinadora de investigación y redacción"
+    },
+    {
+      "nombre": "Jeniffer Alexandra Paute Pérez",
+      "email": "jeniffer.paute@investigacion.edu.ec",
+      "avatar": "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80",
+      "rol": "Análisis de datos y visualización"
+    },
+    {
+      "nombre": "María Fernanda Maza Benítez",
+      "email": "maria.maza@investigacion.edu.ec",
+      "avatar": "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=200&auto=format&fit=crop&q=80",
+      "rol": "Entrevistas y trabajo de campo"
+    },
+    {
+      "nombre": "Gabriela Magdalena Álvarez Ballesteros",
+      "email": "gabriela.alvarez@investigacion.edu.ec",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80",
+      "rol": "Diseño web y desarrollo frontend"
+    },
+    {
+      "nombre": "Gabriela del Cisne Cueva Pacheco",
+      "email": "gabriela.cueva@investigacion.edu.ec",
+      "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&auto=format&fit=crop&q=80",
+      "rol": "Diseño web y desarrollo frontend"
+    },
+    {
+      "nombre": "Sayra Milena Solano Castillo",
+      "email": "sayra.solano@investigacion.edu.ec",
+      "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200&auto=format&fit=crop&q=80",
+      "rol": "Diseño web y desarrollo frontend"
+    }
+  ],
+  "fuentes": {
+    "DINARP": "https://www.registrospublicos.gob.ec/registros-mercantiles-del-ecuador-2/"
+  }
+}

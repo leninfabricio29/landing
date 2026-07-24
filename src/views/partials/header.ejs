@@ -4,68 +4,103 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= title %></title>
+  
   <meta name="description" content="<%= metaDescription %>">
+  <!-- Favicon Sello UNL -->
+  <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/8/8d/Sello_UNL.png">
+  <link rel="shortcut icon" href="https://upload.wikimedia.org/wikipedia/commons/8/8d/Sello_UNL.png">
+  <link rel="apple-touch-icon" href="https://upload.wikimedia.org/wikipedia/commons/8/8d/Sello_UNL.png">
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/css/output.css">
-  <!-- Fonts -->
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Leaflet CSS CDN -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <!-- DataTables CSS CDN -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css" />
+  <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" />
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
-<body class="bg-darkbg text-slate-300 font-sans antialiased overflow-x-hidden">
+<body class="bg-navy-900 text-slate-100 font-sans antialiased overflow-x-hidden">
 
-  <!-- Header -->
-  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-6 bg-transparent">
-    <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+  <!-- Header Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between">
         
-        <!-- Logo -->
-        <a href="#" class="flex items-center gap-2 group">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center shadow-lg shadow-brand-500/20 group-hover:scale-105 transition-transform">
-            <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
+        <!-- Logo / Branding -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-white/90 p-1 flex items-center justify-center shadow-lg shadow-navy-950/50 group-hover:scale-105 transition-transform border border-white/20">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/8d/Sello_UNL.png" alt="Sello UNL" class="w-8 h-8 object-contain" />
           </div>
-          <span class="text-xl font-bold font-display text-white tracking-tight group-hover:text-brand-400 transition-colors">AetherFlow<span class="text-brand-500">.</span></span>
+          <div>
+            <span class="text-base font-bold font-display text-white tracking-tight group-hover:text-sky-300 transition-colors block">REGISTRO MERCANTIL DE LOJA</span>
+            <span class="text-[10px] font-semibold text-sky-400 uppercase tracking-widest block">Periodismo de Datos (2024-2025)</span>
+          </div>
         </a>
 
-        <!-- Desktop Navigation -->
-        <nav class="hidden md:flex items-center gap-8">
-          <a href="#features" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Características</a>
-          <a href="#demo" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Demostración</a>
-          <a href="#pricing" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Precios</a>
-          <a href="#faq" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Preguntas Frecuentes</a>
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden xl:flex items-center gap-6 text-xs font-medium text-slate-300">
+          <a href="#hero" class="hover:text-sky-300 transition-colors py-1"><i class="fa-solid fa-house-circle-check text-sky-400 mr-1.5"></i>Inicio</a>
+          <a href="#contexto" class="hover:text-sky-300 transition-colors py-1"><i class="fa-solid fa-landmark text-sky-400 mr-1.5"></i>Contexto</a>
+          <a href="#economia" class="hover:text-sky-300 transition-colors py-1"><i class="fa-solid fa-chart-line text-sky-400 mr-1.5"></i>Economía</a>
+          <a href="#ingresos" class="hover:text-sky-300 transition-colors py-1"><i class="fa-solid fa-chart-pie text-sky-400 mr-1.5"></i>Ingresos</a>
+          <a href="#ciclos" class="hover:text-sky-300 transition-colors py-1"><i class="fa-solid fa-calendar-days text-sky-400 mr-1.5"></i>Ciclos</a>
+          <a href="#cooperativas" class="hover:text-sky-300 transition-colors py-1"><i class="fa-solid fa-building-columns text-sky-400 mr-1.5"></i>Cooperativas</a>
+          <a href="#eficiencia" class="hover:text-sky-300 transition-colors py-1"><i class="fa-solid fa-user-gear text-sky-400 mr-1.5"></i>Eficiencia</a>
+          <a href="#prevencion" class="hover:text-sky-300 transition-colors py-1"><i class="fa-solid fa-shield-halved text-sky-400 mr-1.5"></i>Prevención</a>
+          <a href="#equipo" class="hover:text-sky-300 transition-colors py-1"><i class="fa-solid fa-users text-sky-400 mr-1.5"></i>Equipo</a>
         </nav>
 
-        <!-- CTAs -->
-        <div class="hidden md:flex items-center gap-4">
-          <a href="#" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Iniciar Sesión</a>
-          <a href="#pricing" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-sm font-semibold text-white shadow-lg shadow-brand-500/25 hover:shadow-brand-500/35 transition-all hover:-translate-y-0.5">Comenzar Gratis</a>
+        <!-- CTA Direct Dinarp Link & Theme Toggle -->
+        <div class="hidden xl:flex items-center gap-3">
+          <!-- Theme Toggle Button (Desktop) -->
+          <button id="theme-toggle-btn" class="px-3 py-2 rounded-xl bg-navy-700/80 hover:bg-navy-600 border border-white/10 text-sky-300 hover:text-white transition-all shadow-md flex items-center gap-2 text-xs font-semibold cursor-pointer" aria-label="Cambiar tema">
+            <i id="theme-icon-sun" class="fa-solid fa-sun text-amber-400 text-sm hidden"></i>
+            <i id="theme-icon-moon" class="fa-solid fa-moon text-sky-300 text-sm"></i>
+            <span id="theme-text">Modo Oscuro</span>
+          </button>
+
+          <a href="https://www.registrospublicos.gob.ec/registros-mercantiles-del-ecuador-2/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-navy-700 hover:bg-navy-600 text-xs font-semibold text-white border border-white/10 shadow-md transition-all hover:-translate-y-0.5 flex items-center gap-2">
+            <i class="fa-solid fa-external-link text-sky-300"></i> Portal DINARP
+          </a>
         </div>
 
-        <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-900 transition-colors" aria-expanded="false" aria-label="Toggle navigation menu">
-          <svg id="menu-icon-open" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-btn" class="xl:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-navy-700 transition-colors" aria-expanded="false" aria-label="Navegación">
+          <i id="menu-icon-open" class="fa-solid fa-bars text-xl"></i>
+          <i id="menu-icon-close" class="fa-solid fa-xmark text-xl hidden"></i>
         </button>
 
       </div>
     </div>
   </header>
 
-  <!-- Mobile Dropdown Menu -->
-  <div id="mobile-menu" class="fixed inset-x-0 top-[72px] bottom-0 z-40 bg-darkbg/95 backdrop-blur-lg px-6 py-8 flex flex-col justify-between hidden md:hidden border-t border-slate-900">
-    <nav class="flex flex-col gap-6">
-      <a href="#features" class="text-lg font-medium text-slate-300 hover:text-white transition-colors">Características</a>
-      <a href="#demo" class="text-lg font-medium text-slate-300 hover:text-white transition-colors">Demostración</a>
-      <a href="#pricing" class="text-lg font-medium text-slate-300 hover:text-white transition-colors">Precios</a>
-      <a href="#faq" class="text-lg font-medium text-slate-300 hover:text-white transition-colors">Preguntas Frecuentes</a>
+  <!-- Mobile Menu Dropdown -->
+  <div id="mobile-menu" class="fixed inset-x-0 top-[65px] bottom-0 z-40 bg-navy-950/95 backdrop-blur-xl px-6 py-8 flex flex-col justify-between hidden xl:hidden border-t border-white/10 overflow-y-auto">
+    <nav class="flex flex-col gap-4 text-sm font-medium">
+      <a href="#hero" class="mobile-nav-link text-slate-200 hover:text-sky-300 flex items-center gap-3 p-2 rounded-lg hover:bg-navy-800"><i class="fa-solid fa-house-circle-check text-sky-400"></i> Inicio</a>
+      <a href="#contexto" class="mobile-nav-link text-slate-200 hover:text-sky-300 flex items-center gap-3 p-2 rounded-lg hover:bg-navy-800"><i class="fa-solid fa-landmark text-sky-400"></i> Contexto Institucional</a>
+      <a href="#economia" class="mobile-nav-link text-slate-200 hover:text-sky-300 flex items-center gap-3 p-2 rounded-lg hover:bg-navy-800"><i class="fa-solid fa-chart-line text-sky-400"></i> Datos Económicos (2024 vs 2025)</a>
+      <a href="#ingresos" class="mobile-nav-link text-slate-200 hover:text-sky-300 flex items-center gap-3 p-2 rounded-lg hover:bg-navy-800"><i class="fa-solid fa-chart-pie text-sky-400"></i> Detalle de Ingresos</a>
+      <a href="#ciclos" class="mobile-nav-link text-slate-200 hover:text-sky-300 flex items-center gap-3 p-2 rounded-lg hover:bg-navy-800"><i class="fa-solid fa-calendar-days text-sky-400"></i> Ciclos y Tabla Dinámica</a>
+      <a href="#cooperativas" class="mobile-nav-link text-slate-200 hover:text-sky-300 flex items-center gap-3 p-2 rounded-lg hover:bg-navy-800"><i class="fa-solid fa-building-columns text-sky-400"></i> Actores Financieros y Archivo</a>
+      <a href="#eficiencia" class="mobile-nav-link text-slate-200 hover:text-sky-300 flex items-center gap-3 p-2 rounded-lg hover:bg-navy-800"><i class="fa-solid fa-user-gear text-sky-400"></i> Eficiencia Operativa y Videos</a>
+      <a href="#prevencion" class="mobile-nav-link text-slate-200 hover:text-sky-300 flex items-center gap-3 p-2 rounded-lg hover:bg-navy-800"><i class="fa-solid fa-shield-halved text-sky-400"></i> Recomendaciones y Prevención</a>
+      <a href="#equipo" class="mobile-nav-link text-slate-200 hover:text-sky-300 flex items-center gap-3 p-2 rounded-lg hover:bg-navy-800"><i class="fa-solid fa-users text-sky-400"></i> Equipo Investigador</a>
     </nav>
-    <div class="flex flex-col gap-4">
-      <a href="#" class="w-full py-3 text-center rounded-xl border border-slate-800 hover:border-slate-700 text-sm font-semibold text-white transition-all">Iniciar Sesión</a>
-      <a href="#pricing" class="w-full py-3 text-center rounded-xl bg-brand-600 hover:bg-brand-500 text-sm font-semibold text-white transition-all shadow-lg shadow-brand-500/20">Comenzar Gratis</a>
+    <div class="pt-6 border-t border-white/10 space-y-3">
+      <!-- Theme Toggle Button (Mobile) -->
+      <button id="theme-toggle-btn-mobile" class="w-full py-3 rounded-xl bg-navy-800 hover:bg-navy-700 border border-white/10 text-sky-300 hover:text-white transition-all shadow-md flex items-center justify-center gap-2 text-sm font-semibold cursor-pointer" aria-label="Cambiar tema">
+        <i id="theme-icon-sun-mobile" class="fa-solid fa-sun text-amber-400 text-sm hidden"></i>
+        <i id="theme-icon-moon-mobile" class="fa-solid fa-moon text-sky-300 text-sm"></i>
+        <span id="theme-text-mobile">Cambiar a Modo Claro</span>
+      </button>
+
+      <a href="https://www.registrospublicos.gob.ec/registros-mercantiles-del-ecuador-2/" target="_blank" rel="noopener noreferrer" class="w-full py-3 text-center rounded-xl bg-navy-700 hover:bg-navy-600 text-sm font-semibold text-white border border-white/10 block shadow-lg">
+        <i class="fa-solid fa-external-link mr-2"></i> Portal Oficial DINARP
+      </a>
     </div>
   </div>

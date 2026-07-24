@@ -1,9 +1,69 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // --- Mobile Menu Toggle ---
+  // --- Theme Toggle Logic (Light / Dark Mode) ---
+  const themeToggleBtn = document.getElementById('theme-toggle-btn');
+  const themeToggleBtnMobile = document.getElementById('theme-toggle-btn-mobile');
+  
+  const themeIconSun = document.getElementById('theme-icon-sun');
+  const themeIconMoon = document.getElementById('theme-icon-moon');
+  const themeText = document.getElementById('theme-text');
+
+  const themeIconSunMobile = document.getElementById('theme-icon-sun-mobile');
+  const themeIconMoonMobile = document.getElementById('theme-icon-moon-mobile');
+  const themeTextMobile = document.getElementById('theme-text-mobile');
+
+  let chartComparativaInstance = null;
+  let chartIngresosInstance = null;
+
+  const applyTheme = (theme) => {
+    if (theme === 'light') {
+      document.body.classList.add('light-mode');
+      if (themeIconSun) themeIconSun.classList.remove('hidden');
+      if (themeIconMoon) themeIconMoon.classList.add('hidden');
+      if (themeText) themeText.textContent = 'Modo Claro';
+
+      if (themeIconSunMobile) themeIconSunMobile.classList.remove('hidden');
+      if (themeIconMoonMobile) themeIconMoonMobile.classList.add('hidden');
+      if (themeTextMobile) themeTextMobile.textContent = 'Cambiar a Modo Oscuro';
+
+      updateChartColors('light');
+    } else {
+      document.body.classList.remove('light-mode');
+      if (themeIconSun) themeIconSun.classList.add('hidden');
+      if (themeIconMoon) themeIconMoon.classList.remove('hidden');
+      if (themeText) themeText.textContent = 'Modo Oscuro';
+
+      if (themeIconSunMobile) themeIconSunMobile.classList.add('hidden');
+      if (themeIconMoonMobile) themeIconMoonMobile.classList.remove('hidden');
+      if (themeTextMobile) themeTextMobile.textContent = 'Cambiar a Modo Claro';
+
+      updateChartColors('dark');
+    }
+  };
+
+  const toggleTheme = () => {
+    const isLight = document.body.classList.contains('light-mode');
+    const newTheme = isLight ? 'dark' : 'light';
+    localStorage.setItem('theme', newTheme);
+    applyTheme(newTheme);
+  };
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', toggleTheme);
+  }
+  if (themeToggleBtnMobile) {
+    themeToggleBtnMobile.addEventListener('click', toggleTheme);
+  }
+
+  // Check saved theme or default to dark
+  const savedTheme = localStorage.getItem('theme') || 'dark';
+  applyTheme(savedTheme);
+
+  // --- Mobile Navigation Toggle ---
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
   const menuIconOpen = document.getElementById('menu-icon-open');
   const menuIconClose = document.getElementById('menu-icon-close');
+  const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
 
   if (mobileMenuBtn && mobileMenu) {
     mobileMenuBtn.addEventListener('click', () => {
@@ -13,197 +73,318 @@ document.addEventListener('DOMContentLoaded', () => {
       menuIconOpen.classList.toggle('hidden');
       menuIconClose.classList.toggle('hidden');
     });
+
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
   }
 
-  // --- Scroll Header Style ---
+  // --- Scroll Header Glass Effect ---
   const header = document.querySelector('header');
   window.addEventListener('scroll', () => {
     if (window.scrollY > 20) {
-      header.classList.add('glass-nav', 'py-4');
-      header.classList.remove('py-6', 'bg-transparent');
+      header.classList.add('shadow-xl', 'border-b');
     } else {
-      header.classList.remove('glass-nav', 'py-4');
-      header.classList.add('py-6', 'bg-transparent');
+      header.classList.remove('shadow-xl');
     }
   });
 
-  // --- Scroll Reveal Animations ---
-  const revealElements = document.querySelectorAll('.reveal-on-scroll');
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('active');
-        observer.unobserve(entry.target);
-      }
+  // --- Animated Counters (Intersection Observer) ---
+  const countElements = document.querySelectorAll('.counter-value');
+  let counted = false;
+
+  const startCounters = () => {
+    countElements.forEach(counter => {
+      const target = parseFloat(counter.getAttribute('data-target'));
+      const duration = 2000;
+      const stepTime = 20;
+      const steps = duration / stepTime;
+      const increment = target / steps;
+      let current = 0;
+
+      const formatCurrency = counter.hasAttribute('data-currency');
+      const formatPercent = counter.hasAttribute('data-percent');
+      const prefix = counter.getAttribute('data-prefix') || '';
+      const suffix = counter.getAttribute('data-suffix') || '';
+
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+
+        if (formatCurrency) {
+          counter.textContent = prefix + current.toLocaleString('es-EC', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + suffix;
+        } else if (formatPercent) {
+          counter.textContent = prefix + current.toFixed(2).replace('.', ',') + '%' + suffix;
+        } else {
+          counter.textContent = prefix + Math.floor(current).toLocaleString('es-EC') + suffix;
+        }
+      }, stepTime);
     });
-  }, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  });
-
-  revealElements.forEach(el => {
-    revealObserver.observe(el);
-  });
-
-  // --- Pricing Toggle ---
-  const billingToggle = document.getElementById('billing-toggle');
-  const priceStarter = document.getElementById('price-starter');
-  const pricePro = document.getElementById('price-pro');
-  const priceEnterprise = document.getElementById('price-enterprise');
-  const periodStarter = document.getElementById('period-starter');
-  const periodPro = document.getElementById('period-pro');
-  const periodEnterprise = document.getElementById('period-enterprise');
-
-  if (billingToggle) {
-    billingToggle.addEventListener('change', () => {
-      const isYearly = billingToggle.checked;
-      
-      // Animate price change
-      const starterPrice = isYearly ? 19 : 29;
-      const proPrice = isYearly ? 59 : 79;
-      
-      animatePriceChange(priceStarter, starterPrice);
-      animatePriceChange(pricePro, proPrice);
-
-      if (isYearly) {
-        periodStarter.textContent = '/mo, billed yearly';
-        periodPro.textContent = '/mo, billed yearly';
-      } else {
-        periodStarter.textContent = '/month';
-        periodPro.textContent = '/month';
-      }
-    });
-  }
-
-  function animatePriceChange(element, targetPrice) {
-    if (!element) return;
-    element.classList.add('scale-75', 'opacity-0');
-    setTimeout(() => {
-      element.textContent = `$${targetPrice}`;
-      element.classList.remove('scale-75', 'opacity-0');
-      element.classList.add('scale-100', 'opacity-100');
-    }, 150);
-  }
-
-  // --- Interactive Workflow Simulator ---
-  const workflowSteps = document.querySelectorAll('.workflow-step');
-  const terminalContent = document.getElementById('terminal-content');
-  const statusIndicator = document.getElementById('status-indicator');
-
-  const simulationData = {
-    trigger: {
-      status: 'Ready',
-      color: 'bg-emerald-500',
-      logs: [
-        '[info] Listening for webhook events on /v1/events',
-        '[info] Webhook trigger configured for GitHub Push Event',
-        '[success] Connection active. Awaiting trigger event...'
-      ]
-    },
-    filter: {
-      status: 'Filtering',
-      color: 'bg-blue-500',
-      logs: [
-        '[info] Webhook event received from github.com/user/project',
-        '[info] Checking commit message: "feat: implement OAuth login auth-service"',
-        '[info] Checking branch: "main"',
-        '[success] Filter matches: branch is main. Proceeding to action...'
-      ]
-    },
-    action: {
-      status: 'Executing',
-      color: 'bg-amber-500',
-      logs: [
-        '[info] Initiating build process for OAuth service container',
-        '[info] Docker building image: tag=auth-service:v2.4.0',
-        '[info] Deploying cluster replica with zero-downtime rolling update',
-        '[success] Deploy complete: service running healthy at auth.internal.net'
-      ]
-    },
-    notify: {
-      status: 'Completed',
-      color: 'bg-purple-500',
-      logs: [
-        '[info] Formatting execution summary...',
-        '[info] Sending Slack notification to channel #ops-alerts',
-        '[info] Sending Email report to admin@aetherflow.ai',
-        '[success] Workflow complete. Run execution: #WF-92837 in 1.42s'
-      ]
-    }
   };
 
-  if (workflowSteps.length > 0 && terminalContent) {
-    workflowSteps.forEach(step => {
-      step.addEventListener('click', () => {
-        // Toggle active styles
-        workflowSteps.forEach(s => {
-          s.classList.remove('border-brand-500', 'bg-brand-500/10');
-          s.classList.add('border-slate-800', 'bg-slate-900/50');
-        });
-        step.classList.remove('border-slate-800', 'bg-slate-900/50');
-        step.classList.add('border-brand-500', 'bg-brand-500/10');
-
-        const stepId = step.dataset.step;
-        const data = simulationData[stepId];
-        if (data) {
-          // Update status indicator
-          statusIndicator.className = `w-2 h-2 rounded-full ${data.color} animate-ping`;
-          document.getElementById('status-text').textContent = data.status;
-
-          // Render logs with simulated typewriter/line appearance
-          terminalContent.innerHTML = '';
-          data.logs.forEach((line, index) => {
-            const lineEl = document.createElement('div');
-            lineEl.className = 'opacity-0 transition-opacity duration-300 font-mono text-sm leading-6';
-            if (line.includes('[success]')) {
-              lineEl.innerHTML = `<span class="text-emerald-400">${line.substring(0, 9)}</span><span class="text-slate-200">${line.substring(9)}</span>`;
-            } else if (line.includes('[info]')) {
-              lineEl.innerHTML = `<span class="text-blue-400">${line.substring(0, 6)}</span><span class="text-slate-400">${line.substring(6)}</span>`;
-            } else {
-              lineEl.textContent = line;
-            }
-            terminalContent.appendChild(lineEl);
-            
-            setTimeout(() => {
-              lineEl.classList.remove('opacity-0');
-            }, index * 200);
-          });
+  const counterSection = document.getElementById('hero-counters');
+  if (counterSection) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !counted) {
+          counted = true;
+          startCounters();
         }
       });
-    });
-
-    // Initialize with first step click
-    workflowSteps[0].click();
+    }, { threshold: 0.3 });
+    observer.observe(counterSection);
   }
 
-  // --- FAQ Accordion ---
-  const faqItems = document.querySelectorAll('.faq-item');
-  faqItems.forEach(item => {
-    const button = item.querySelector('.faq-button');
-    const answer = item.querySelector('.faq-answer');
-    const icon = item.querySelector('.faq-icon');
+  // --- Leaflet Map Setup ---
+  const mapElement = document.getElementById('map');
+  if (mapElement && typeof L !== 'undefined') {
+    const lat = -3.99313;
+    const lng = -79.20422;
 
-    if (button && answer && icon) {
-      button.addEventListener('click', () => {
-        const isOpen = item.classList.contains('active');
-        
-        // Close all items
-        faqItems.forEach(i => {
-          i.classList.remove('active');
-          const a = i.querySelector('.faq-answer');
-          const ico = i.querySelector('.faq-icon');
-          if (a && ico) {
-            a.style.maxHeight = null;
-            ico.style.transform = 'rotate(0deg)';
-          }
-        });
+    const map = L.map('map', {
+      center: [lat, lng],
+      zoom: 17,
+      scrollWheelZoom: false
+    });
 
-        if (!isOpen) {
-          item.classList.add('active');
-          answer.style.maxHeight = answer.scrollHeight + 'px';
-          icon.style.transform = 'rotate(180deg)';
-        }
-      });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    const marker = L.marker([lat, lng]).addTo(map);
+    marker.bindPopup(`
+      <div style="font-family: sans-serif; color: #0A2647; padding: 4px;">
+        <h4 style="margin: 0 0 6px 0; font-weight: 700; font-size: 14px; color: #0A2647;">Registro Mercantil del Cantón Loja</h4>
+        <p style="margin: 0 0 4px 0; font-size: 12px; color: #475569;">
+          <i class="fa-solid fa-location-dot" style="color: #2C74B3;"></i> Calle Juan José Peña entre Lourdes y Mercadillo
+        </p>
+        <span style="display: inline-block; font-size: 11px; background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 9999px; font-weight: 600;">
+          Red DINARP - Ecuador
+        </span>
+      </div>
+    `).openPopup();
+  }
+
+  // --- Chart Dynamic Color Update Helper ---
+  function updateChartColors(themeMode) {
+    const textColor = themeMode === 'light' ? '#0F172A' : '#e2e8f0';
+    const gridColor = themeMode === 'light' ? 'rgba(0, 0, 0, 0.08)' : 'rgba(255, 255, 255, 0.05)';
+
+    if (chartComparativaInstance) {
+      chartComparativaInstance.options.plugins.legend.labels.color = textColor;
+      chartComparativaInstance.options.scales.x.ticks.color = textColor;
+      chartComparativaInstance.options.scales.x.grid.color = gridColor;
+      chartComparativaInstance.options.scales.yActos.ticks.color = textColor;
+      chartComparativaInstance.options.scales.yActos.grid.color = gridColor;
+      chartComparativaInstance.options.scales.yIngresos.ticks.color = textColor;
+      chartComparativaInstance.update();
     }
-  });
+
+    if (chartIngresosInstance) {
+      chartIngresosInstance.options.plugins.legend.labels.color = textColor;
+      chartIngresosInstance.update();
+    }
+  }
+
+  // --- Chart 1: Comparativa Económica (Chart.js Bar Chart) ---
+  const ctxComparativa = document.getElementById('chartComparativa');
+  if (ctxComparativa && typeof Chart !== 'undefined') {
+    const isLightInitial = document.body.classList.contains('light-mode');
+    const textColorInitial = isLightInitial ? '#0F172A' : '#e2e8f0';
+    const gridColorInitial = isLightInitial ? 'rgba(0, 0, 0, 0.08)' : 'rgba(255, 255, 255, 0.05)';
+
+    chartComparativaInstance = new Chart(ctxComparativa, {
+      type: 'bar',
+      data: {
+        labels: ['Año 2024', 'Año 2025'],
+        datasets: [
+          {
+            label: 'Total de Actos Registrales',
+            data: [3176, 3054],
+            backgroundColor: 'rgba(56, 189, 248, 0.85)',
+            borderColor: '#38bdf8',
+            borderWidth: 2,
+            borderRadius: 8,
+            yAxisID: 'yActos'
+          },
+          {
+            label: 'Recaudación Bruta (USD)',
+            data: [193431.80, 242130.94],
+            backgroundColor: 'rgba(44, 116, 179, 0.85)',
+            borderColor: '#60a5fa',
+            borderWidth: 2,
+            borderRadius: 8,
+            yAxisID: 'yIngresos'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: {
+          mode: 'index',
+          intersect: false
+        },
+        plugins: {
+          legend: {
+            labels: {
+              color: textColorInitial,
+              font: { family: 'Inter', size: 12, weight: '600' },
+              padding: 20,
+              usePointStyle: true
+            }
+          },
+          tooltip: {
+            backgroundColor: '#06172d',
+            titleColor: '#38bdf8',
+            bodyColor: '#ffffff',
+            borderColor: 'rgba(255,255,255,0.15)',
+            borderWidth: 1,
+            padding: 12,
+            callbacks: {
+              label: function(context) {
+                let label = context.dataset.label || '';
+                if (label) {
+                  label += ': ';
+                }
+                if (context.datasetIndex === 1) {
+                  label += '$' + context.raw.toLocaleString('es-EC', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                } else {
+                  label += context.raw.toLocaleString('es-EC') + ' actos';
+                }
+                return label;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            ticks: { color: textColorInitial, font: { family: 'Inter', weight: '600' } },
+            grid: { color: gridColorInitial }
+          },
+          yActos: {
+            type: 'linear',
+            display: true,
+            position: 'left',
+            title: {
+              display: true,
+              text: 'Número de Actos',
+              color: '#38bdf8',
+              font: { family: 'Inter', size: 12 }
+            },
+            ticks: { color: textColorInitial },
+            grid: { color: gridColorInitial }
+          },
+          yIngresos: {
+            type: 'linear',
+            display: true,
+            position: 'right',
+            title: {
+              display: true,
+              text: 'Recaudación en USD ($)',
+              color: '#60a5fa',
+              font: { family: 'Inter', size: 12 }
+            },
+            ticks: {
+              color: textColorInitial,
+              callback: function(value) {
+                return '$' + (value / 1000).toFixed(0) + 'k';
+              }
+            },
+            grid: { drawOnChartArea: false }
+          }
+        }
+      }
+    });
+  }
+
+  // --- Chart 2: Detalle de Ingresos (Doughnut Chart) ---
+  const ctxIngresos = document.getElementById('chartIngresos');
+  if (ctxIngresos && typeof Chart !== 'undefined') {
+    const isLightInitial = document.body.classList.contains('light-mode');
+    const textColorInitial = isLightInitial ? '#0F172A' : '#e2e8f0';
+
+    chartIngresosInstance = new Chart(ctxIngresos, {
+      type: 'doughnut',
+      data: {
+        labels: [
+          'Inscripciones 2024 ($181.298,80 - 93.72%)',
+          'Certificaciones 2024 ($12.133,00 - 6.28%)',
+          'Inscripciones 2025 ($230.449,94 - 95.17%)',
+          'Certificaciones 2025 ($11.681,00 - 4.83%)'
+        ],
+        datasets: [{
+          data: [181298.80, 12133.00, 230449.94, 11681.00],
+          backgroundColor: [
+            '#2C74B3',
+            '#64748b',
+            '#38bdf8',
+            '#94a3b8'
+          ],
+          borderColor: '#0A2647',
+          borderWidth: 3,
+          hoverOffset: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              color: textColorInitial,
+              font: { family: 'Inter', size: 11 },
+              padding: 14,
+              usePointStyle: true
+            }
+          },
+          tooltip: {
+            backgroundColor: '#06172d',
+            padding: 12,
+            callbacks: {
+              label: function(context) {
+                return context.label + ': $' + context.raw.toLocaleString('es-EC', { minimumFractionDigits: 2 });
+              }
+            }
+          }
+        },
+        cutout: '65%'
+      }
+    });
+  }
+
+  // --- DataTables Initialization with CSV Export ---
+  if (typeof $ !== 'undefined' && $.fn.DataTable) {
+    $('#tablaMeses').DataTable({
+      language: {
+        url: 'https://cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json',
+        search: 'Buscar periodo / mes:',
+        lengthMenu: 'Mostrar _MENU_ registros',
+        info: 'Mostrando _START_ a _END_ de _TOTAL_ registros',
+        emptyTable: 'No hay datos disponibles'
+      },
+      dom: '<"flex flex-col sm:flex-row items-center justify-between gap-4 mb-4"fB>rt<"flex flex-col sm:flex-row items-center justify-between gap-4 mt-4"ip>',
+      buttons: [
+        {
+          extend: 'csvHtml5',
+          text: '<i class="fa-solid fa-file-csv text-emerald-300 text-base"></i> Exportar a CSV',
+          className: 'btn-csv',
+          title: 'Registro_Mercantil_Loja_Meses_Destacados_2024_2025'
+        }
+      ],
+      pageLength: 10,
+      responsive: true,
+      order: [[1, 'desc']]
+    });
+  }
 });
