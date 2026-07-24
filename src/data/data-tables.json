@@ -76,7 +76,7 @@
   "videos": {
     "entrevista_inscriptor": "https://youtu.be/REClIyBorTg",
     "testimonio_personal": "https://youtu.be/f9RTYhfByI0",
-    "testimonio_corporativo": "https://youtu.be/f9RTYhfByI0" 
+    "testimonio_corporativo": "https://youtu.be/f9RTYhfByI0"
   },
   "ubicacion": {
     "direccion": "Calle Juan José Peña entre Lourdes y Mercadillo, Loja",
@@ -86,38 +86,38 @@
   "integrantes": [
     {
       "nombre": "Heliana Selene Cumbicus Ortiz",
-      "email": "heliana.cumbicus@investigacion.edu.ec",
-      "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80",
+      "email": "heliana.cumbicus@unl.edu.ec",
+      "avatar": "https://res.cloudinary.com/dlhh5olhn/image/upload/v1784909623/ProjectUNL/Helana_Cumbicus_ic422i.jpg",
       "rol": "Coordinadora de investigación y redacción"
     },
     {
       "nombre": "Jeniffer Alexandra Paute Pérez",
-      "email": "jeniffer.paute@investigacion.edu.ec",
-      "avatar": "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80",
+      "email": "jeniffer.paute@unl.edu.ec",
+      "avatar": "https://res.cloudinary.com/dlhh5olhn/image/upload/v1784909623/ProjectUNL/Jennifer_Paute_qy4xn8.png",
       "rol": "Análisis de datos y visualización"
     },
     {
       "nombre": "María Fernanda Maza Benítez",
-      "email": "maria.maza@investigacion.edu.ec",
-      "avatar": "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=200&auto=format&fit=crop&q=80",
+      "email": "maria.f.maza@unl.edu.ec",
+      "avatar": "https://res.cloudinary.com/dlhh5olhn/image/upload/v1784909622/ProjectUNL/Maria_Maza_ku3atz.jpg",
       "rol": "Entrevistas y trabajo de campo"
     },
     {
       "nombre": "Gabriela Magdalena Álvarez Ballesteros",
-      "email": "gabriela.alvarez@investigacion.edu.ec",
-      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80",
+      "email": "gabriela.m.alvarez@unl.edu.ec",
+      "avatar": "https://res.cloudinary.com/dlhh5olhn/image/upload/v1784909622/ProjectUNL/Gabriela_Alvarez_udymus.jpg",
       "rol": "Diseño web y desarrollo frontend"
     },
     {
       "nombre": "Gabriela del Cisne Cueva Pacheco",
-      "email": "gabriela.cueva@investigacion.edu.ec",
-      "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&auto=format&fit=crop&q=80",
+      "email": "gabriela.d.cueva.p@unl.edu.ec",
+      "avatar": "https://res.cloudinary.com/dlhh5olhn/image/upload/v1784909622/ProjectUNL/Gabriela_cueva_l0zagl.webp",
       "rol": "Diseño web y desarrollo frontend"
     },
     {
       "nombre": "Sayra Milena Solano Castillo",
-      "email": "sayra.solano@investigacion.edu.ec",
-      "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200&auto=format&fit=crop&q=80",
+      "email": "sayra.solano@unl.edu.ec",
+      "avatar": "https://res.cloudinary.com/dlhh5olhn/image/upload/v1784909622/ProjectUNL/Sayra_solano_bt0j83.jpg",
       "rol": "Diseño web y desarrollo frontend"
     }
   ],

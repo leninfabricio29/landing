@@ -15,18 +15,26 @@ app.use(express.static(path.join(process.cwd(), 'public')));
 // Root route
 app.get('/', (req, res) => {
   const dataTablesPath = path.join(process.cwd(), 'src/data/data-tables.json');
+  const excelParsedPath = path.join(process.cwd(), 'src/data/excel-parsed.json');
   let dataTables = { integrantes: [] };
+  let excelData = { comparativa_mensual: [], total_comparativa: {}, hallazgos: [], base_2024: [], base_2025: [] };
+
   try {
-    const rawData = fs.readFileSync(dataTablesPath, 'utf-8');
-    dataTables = JSON.parse(rawData);
+    if (fs.existsSync(dataTablesPath)) {
+      dataTables = JSON.parse(fs.readFileSync(dataTablesPath, 'utf-8'));
+    }
+    if (fs.existsSync(excelParsedPath)) {
+      excelData = JSON.parse(fs.readFileSync(excelParsedPath, 'utf-8'));
+    }
   } catch (err) {
-    console.error('Error reading data-tables.json:', err);
+    console.error('Error reading JSON data files:', err);
   }
 
   res.render('index', {
     title: 'Menos Trámites, Mayor Cuantía | Registro Mercantil de Loja (2024-2025)',
     metaDescription: 'Reportaje de investigación periodística de datos sobre la recaudación, demanda registral y comportamiento financiero del Registro Mercantil de Loja entre 2024 y 2025.',
-    integrantes: dataTables.integrantes || []
+    integrantes: dataTables.integrantes || [],
+    excelData: excelData
   });
 });
 

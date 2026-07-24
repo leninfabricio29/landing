@@ -363,28 +363,109 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // --- Excel Tabs Interaction Logic ---
+  const excelTabBtns = document.querySelectorAll('.excel-tab-btn');
+  const excelTabContents = document.querySelectorAll('.excel-tab-content');
+
+  excelTabBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const tabId = btn.getAttribute('data-excel-tab');
+
+      // Update buttons state
+      excelTabBtns.forEach(b => {
+        b.classList.remove('bg-sky-500', 'text-white', 'shadow-lg', 'border-sky-400');
+        b.classList.add('bg-navy-800', 'hover:bg-navy-700', 'text-slate-300', 'border-white/10');
+      });
+
+      btn.classList.remove('bg-navy-800', 'hover:bg-navy-700', 'text-slate-300', 'border-white/10');
+      btn.classList.add('bg-sky-500', 'text-white', 'shadow-lg', 'border-sky-400');
+
+      // Hide all contents
+      excelTabContents.forEach(content => {
+        content.classList.add('hidden');
+        content.style.display = 'none';
+      });
+
+      // Show target content
+      const targetContent = document.getElementById(`tab-excel-${tabId}`);
+      if (targetContent) {
+        targetContent.classList.remove('hidden');
+        targetContent.style.display = 'block';
+
+        if (typeof $ !== 'undefined' && $.fn.DataTable) {
+          try {
+            $.fn.dataTable.tables({ visible: true, api: true }).columns.adjust();
+          } catch(e) {}
+        }
+      }
+    });
+  });
+
   // --- DataTables Initialization with CSV Export ---
   if (typeof $ !== 'undefined' && $.fn.DataTable) {
-    $('#tablaMeses').DataTable({
-      language: {
-        url: 'https://cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json',
-        search: 'Buscar periodo / mes:',
-        lengthMenu: 'Mostrar _MENU_ registros',
-        info: 'Mostrando _START_ a _END_ de _TOTAL_ registros',
-        emptyTable: 'No hay datos disponibles'
-      },
-      dom: '<"flex flex-col sm:flex-row items-center justify-between gap-4 mb-4"fB>rt<"flex flex-col sm:flex-row items-center justify-between gap-4 mt-4"ip>',
-      buttons: [
-        {
-          extend: 'csvHtml5',
-          text: '<i class="fa-solid fa-file-csv text-emerald-300 text-base"></i> Exportar a CSV',
-          className: 'btn-csv',
-          title: 'Registro_Mercantil_Loja_Meses_Destacados_2024_2025'
-        }
-      ],
-      pageLength: 10,
-      responsive: true,
-      order: [[1, 'desc']]
-    });
+    const dtEsLanguage = {
+      url: 'https://cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json',
+      search: 'Buscar registro:',
+      lengthMenu: 'Mostrar _MENU_ registros',
+      info: 'Mostrando _START_ a _END_ de _TOTAL_ registros',
+      emptyTable: 'No hay datos disponibles'
+    };
+
+    const dtDomLayout = '<"flex flex-col sm:flex-row items-center justify-between gap-4 mb-4"fB>rt<"flex flex-col sm:flex-row items-center justify-between gap-4 mt-4"ip>';
+
+    try {
+      $('#tablaMeses').DataTable({
+        language: dtEsLanguage,
+        dom: dtDomLayout,
+        buttons: [
+          {
+            extend: 'csvHtml5',
+            text: '<i class="fa-solid fa-file-csv text-emerald-300 text-base"></i> Exportar a CSV',
+            className: 'btn-csv',
+            title: 'Registro_Mercantil_Loja_Meses_Destacados_2024_2025'
+          }
+        ],
+        pageLength: 10,
+        responsive: true,
+        order: [[1, 'desc']]
+      });
+    } catch(err) { console.error(err); }
+
+    // 1. Base Registral Completa 2024
+    try {
+      $('#tablaBase2024').DataTable({
+        language: dtEsLanguage,
+        dom: dtDomLayout,
+        buttons: [
+          {
+            extend: 'csvHtml5',
+            text: '<i class="fa-solid fa-file-csv text-emerald-300 text-base"></i> Exportar Indice 2024 CSV',
+            className: 'btn-csv',
+            title: 'Registro_Mercantil_Indice_General_2024'
+          }
+        ],
+        pageLength: 10,
+        responsive: true
+      });
+    } catch(err) { console.error(err); }
+
+    // 2. Base Registral Completa 2025
+    try {
+      $('#tablaBase2025').DataTable({
+        language: dtEsLanguage,
+        dom: dtDomLayout,
+        buttons: [
+          {
+            extend: 'csvHtml5',
+            text: '<i class="fa-solid fa-file-csv text-emerald-300 text-base"></i> Exportar Indice 2025 CSV',
+            className: 'btn-csv',
+            title: 'Registro_Mercantil_Indice_General_2025'
+          }
+        ],
+        pageLength: 10,
+        responsive: true
+      });
+    } catch(err) { console.error(err); }
   }
 });
